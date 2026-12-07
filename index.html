@@ -1,0 +1,1506 @@
+<html lang="th"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบสร้างเอกสารคำแนะนำการใช้ยา Medabon / MISOMIFE-FEM COMBO</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sarabun & Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&amp;family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Prompt', 'Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        tealmed: {
+                            50: '#eef8f6',
+                            100: '#d4eee8',
+                            200: '#a9ddd1',
+                            600: '#167a67',
+                            700: '#126b5a',
+                            800: '#0f5c4d',
+                            900: '#0a4237',
+                        },
+                        purplemed: {
+                            50: '#f5f2f9',
+                            100: '#e8e0f2',
+                            200: '#d1c1e5',
+                            700: '#5b3a82',
+                            800: '#492d69',
+                        },
+                        alertred: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styling */
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+        }
+
+        /* Custom Scrollbar for Control Panel */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* A4 Preview Container */
+        .a4-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 1.25rem;
+            overflow-x: auto;
+        }
+
+        /* Strict A4 1-Page Sheet */
+        .a4-sheet {
+            width: 210mm;
+            height: 297mm;
+            min-height: 297mm;
+            max-height: 297mm;
+            background: #ffffff;
+            padding: 9mm 12mm 8mm 12mm;
+            box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 9.2pt;
+            line-height: 1.36;
+            color: #1e293b;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Direct Edit Mode Styling */
+        .edit-mode-active [contenteditable="true"] {
+            outline: 1.5px dashed #0f5c4d;
+            outline-offset: 1px;
+            border-radius: 3px;
+            background-color: rgba(238, 248, 246, 0.5);
+            transition: background-color 0.15s ease;
+        }
+        .edit-mode-active [contenteditable="true"]:focus {
+            outline: 2px solid #0f5c4d;
+            background-color: #ffffff;
+        }
+
+        /* Print Media Rules - Strict A4 1-Page Fit */
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @media print {
+            *, *::before, *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            html, body {
+                width: 210mm;
+                height: 297mm;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                overflow: hidden !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                display: block !important;
+                width: 100% !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            .a4-wrapper {
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+            }
+            .a4-sheet {
+                width: 210mm !important;
+                height: 297mm !important;
+                min-height: 297mm !important;
+                max-height: 297mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                border: none !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+            .edit-mode-active [contenteditable="true"] {
+                outline: none !important;
+                background-color: transparent !important;
+            }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Sarabun, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.col-span-2{grid-column:span 2 / span 2}.col-span-4{grid-column:span 4 / span 4}.col-span-8{grid-column:span 8 / span 8}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.h-auto{height:auto}.max-h-\[146px\]{max-height:146px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-\[95px\]{width:95px}.w-auto{width:auto}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-\[1680px\]{max-width:1680px}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-x-4{column-gap:1rem}.gap-y-1{row-gap:0.25rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-\[2px\]{border-radius:2px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-r-lg{border-top-right-radius:0.5rem;border-bottom-right-radius:0.5rem}.rounded-t-lg{border-top-left-radius:0.5rem;border-top-right-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l{border-left-width:1px}.border-l-\[4px\]{border-left-width:4px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-t-\[3px\]{border-top-width:3px}.border-dotted{border-style:dotted}.border-\[\#0f5c4d\]{--tw-border-opacity:1;border-color:rgb(15 92 77 / var(--tw-border-opacity, 1))}.border-\[\#a9ddd1\]{--tw-border-opacity:1;border-color:rgb(169 221 209 / var(--tw-border-opacity, 1))}.border-\[\#d1c1e5\]{--tw-border-opacity:1;border-color:rgb(209 193 229 / var(--tw-border-opacity, 1))}.border-\[\#fca5a5\]{--tw-border-opacity:1;border-color:rgb(252 165 165 / var(--tw-border-opacity, 1))}.border-\[\#fecaca\]{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-alertred-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-purplemed-100{--tw-border-opacity:1;border-color:rgb(232 224 242 / var(--tw-border-opacity, 1))}.border-purplemed-200{--tw-border-opacity:1;border-color:rgb(209 193 229 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.border-tealmed-100{--tw-border-opacity:1;border-color:rgb(212 238 232 / var(--tw-border-opacity, 1))}.border-tealmed-200{--tw-border-opacity:1;border-color:rgb(169 221 209 / var(--tw-border-opacity, 1))}.border-tealmed-700{--tw-border-opacity:1;border-color:rgb(18 107 90 / var(--tw-border-opacity, 1))}.border-tealmed-800{--tw-border-opacity:1;border-color:rgb(15 92 77 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.border-\[\#5b3a82\]{--tw-border-opacity:1;border-color:rgb(91 58 130 / var(--tw-border-opacity, 1))}.border-purplemed-700{--tw-border-opacity:1;border-color:rgb(91 58 130 / var(--tw-border-opacity, 1))}.border-l-\[\#b91c1c\]{--tw-border-opacity:1;border-left-color:rgb(185 28 28 / var(--tw-border-opacity, 1))}.border-t-\[\#0f5c4d\]{--tw-border-opacity:1;border-top-color:rgb(15 92 77 / var(--tw-border-opacity, 1))}.border-t-\[\#5b3a82\]{--tw-border-opacity:1;border-top-color:rgb(91 58 130 / var(--tw-border-opacity, 1))}.bg-\[\#0f5c4d\]{--tw-bg-opacity:1;background-color:rgb(15 92 77 / var(--tw-bg-opacity, 1))}.bg-\[\#5b3a82\]{--tw-bg-opacity:1;background-color:rgb(91 58 130 / var(--tw-bg-opacity, 1))}.bg-\[\#e8e0f2\]{--tw-bg-opacity:1;background-color:rgb(232 224 242 / var(--tw-bg-opacity, 1))}.bg-\[\#eef8f6\]\/50{background-color:rgb(238 248 246 / 0.5)}.bg-\[\#eef8f6\]\/60{background-color:rgb(238 248 246 / 0.6)}.bg-\[\#f5f2f9\]\/50{background-color:rgb(245 242 249 / 0.5)}.bg-\[\#f5f2f9\]\/60{background-color:rgb(245 242 249 / 0.6)}.bg-\[\#fef2f2\]{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-alertred-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-alertred-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-alertred-50\/30{background-color:rgb(254 242 242 / 0.3)}.bg-alertred-700{--tw-bg-opacity:1;background-color:rgb(185 28 28 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-purplemed-50\/60{background-color:rgb(245 242 249 / 0.6)}.bg-purplemed-50\/70{background-color:rgb(245 242 249 / 0.7)}.bg-purplemed-700{--tw-bg-opacity:1;background-color:rgb(91 58 130 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200\/75{background-color:rgb(226 232 240 / 0.75)}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/80{background-color:rgb(248 250 252 / 0.8)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-tealmed-50{--tw-bg-opacity:1;background-color:rgb(238 248 246 / var(--tw-bg-opacity, 1))}.bg-tealmed-50\/50{background-color:rgb(238 248 246 / 0.5)}.bg-tealmed-50\/60{background-color:rgb(238 248 246 / 0.6)}.bg-tealmed-50\/70{background-color:rgb(238 248 246 / 0.7)}.bg-tealmed-800{--tw-bg-opacity:1;background-color:rgb(15 92 77 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.object-contain{object-fit:contain}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-0\.5{padding-bottom:0.125rem}.pl-3{padding-left:0.75rem}.pl-4{padding-left:1rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-right{text-align:right}.text-\[10\.2pt\]{font-size:10.2pt}.text-\[10\.4pt\]{font-size:10.4pt}.text-\[10pt\]{font-size:10pt}.text-\[11px\]{font-size:11px}.text-\[14\.5pt\]{font-size:14.5pt}.text-\[6\.8pt\]{font-size:6.8pt}.text-\[7\.2pt\]{font-size:7.2pt}.text-\[7\.4pt\]{font-size:7.4pt}.text-\[7\.5pt\]{font-size:7.5pt}.text-\[7\.8pt\]{font-size:7.8pt}.text-\[7\.9pt\]{font-size:7.9pt}.text-\[8\.1pt\]{font-size:8.1pt}.text-\[8\.3pt\]{font-size:8.3pt}.text-\[8\.4pt\]{font-size:8.4pt}.text-\[8\.5pt\]{font-size:8.5pt}.text-\[8\.6pt\]{font-size:8.6pt}.text-\[8\.8pt\]{font-size:8.8pt}.text-\[8\.9pt\]{font-size:8.9pt}.text-\[9\.2pt\]{font-size:9.2pt}.text-\[9pt\]{font-size:9pt}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#0f5c4d\]{--tw-text-opacity:1;color:rgb(15 92 77 / var(--tw-text-opacity, 1))}.text-\[\#5b3a82\]{--tw-text-opacity:1;color:rgb(91 58 130 / var(--tw-text-opacity, 1))}.text-\[\#a9ddd1\]{--tw-text-opacity:1;color:rgb(169 221 209 / var(--tw-text-opacity, 1))}.text-\[\#b91c1c\]{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-\[\#d4eee8\]{--tw-text-opacity:1;color:rgb(212 238 232 / var(--tw-text-opacity, 1))}.text-alertred-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-purplemed-700{--tw-text-opacity:1;color:rgb(91 58 130 / var(--tw-text-opacity, 1))}.text-purplemed-800{--tw-text-opacity:1;color:rgb(73 45 105 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-tealmed-100{--tw-text-opacity:1;color:rgb(212 238 232 / var(--tw-text-opacity, 1))}.text-tealmed-700{--tw-text-opacity:1;color:rgb(18 107 90 / var(--tw-text-opacity, 1))}.text-tealmed-800{--tw-text-opacity:1;color:rgb(15 92 77 / var(--tw-text-opacity, 1))}.text-tealmed-900{--tw-text-opacity:1;color:rgb(10 66 55 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-amber-400{-webkit-text-decoration-color:#fbbf24;text-decoration-color:#fbbf24}.accent-\[\#0f5c4d\]{accent-color:#0f5c4d}.accent-\[\#5b3a82\]{accent-color:#5b3a82}.accent-emerald-600{accent-color:#059669}.opacity-0{opacity:0}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-\[\#5b3a82\]\/40{--tw-ring-color:rgb(91 58 130 / 0.4)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.after\:absolute::after{content:var(--tw-content);position:absolute}.after\:left-\[2px\]::after{content:var(--tw-content);left:2px}.after\:top-\[2px\]::after{content:var(--tw-content);top:2px}.after\:h-4::after{content:var(--tw-content);height:1rem}.after\:w-4::after{content:var(--tw-content);width:1rem}.after\:rounded-full::after{content:var(--tw-content);border-radius:9999px}.after\:border::after{content:var(--tw-content);border-width:1px}.after\:border-slate-300::after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.after\:bg-white::after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.after\:transition-all::after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.after\:content-\[\'\'\]::after{--tw-content:'';content:var(--tw-content)}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.hover\:bg-alertred-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.hover\:bg-alertred-800:hover{--tw-bg-opacity:1;background-color:rgb(153 27 27 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-purplemed-50:hover{--tw-bg-opacity:1;background-color:rgb(245 242 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-tealmed-100:hover{--tw-bg-opacity:1;background-color:rgb(212 238 232 / var(--tw-bg-opacity, 1))}.hover\:bg-tealmed-50:hover{--tw-bg-opacity:1;background-color:rgb(238 248 246 / var(--tw-bg-opacity, 1))}.hover\:bg-tealmed-900:hover{--tw-bg-opacity:1;background-color:rgb(10 66 55 / var(--tw-bg-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-tealmed-600:focus{--tw-border-opacity:1;border-color:rgb(22 122 103 / var(--tw-border-opacity, 1))}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-alertred-700:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(185 28 28 / var(--tw-ring-opacity, 1))}.focus\:ring-purplemed-700:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(91 58 130 / var(--tw-ring-opacity, 1))}.focus\:ring-tealmed-600:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(22 122 103 / var(--tw-ring-opacity, 1))}.peer:checked ~ .peer-checked\:bg-tealmed-800{--tw-bg-opacity:1;background-color:rgb(15 92 77 / var(--tw-bg-opacity, 1))}.peer:checked ~ .peer-checked\:after\:translate-x-full::after{content:var(--tw-content);--tw-translate-x:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked ~ .peer-checked\:after\:border-white::after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.peer:focus ~ .peer-focus\:outline-none{outline:2px solid transparent;outline-offset:2px}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-0{top:0px}.lg\:h-screen{height:100vh}.lg\:w-\[430px\]{width:430px}.lg\:flex-row{flex-direction:row}}@media (min-width: 1280px){.xl\:w-\[460px\]{width:460px}}</style></head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Main Split-Screen Workspace -->
+    <main class="flex-1 flex flex-col lg:flex-row w-full max-w-[1680px] mx-auto print-container">
+
+        <!-- ========================================================= -->
+        <!-- LEFT SIDEBAR: CONTROL PANEL (Hidden on Print)             -->
+        <!-- ========================================================= -->
+        <aside class="no-print w-full lg:w-[430px] xl:w-[460px] bg-white border-r border-slate-200 flex flex-col lg:h-screen lg:sticky lg:top-0 shadow-sm z-20">
+
+            <!-- Sidebar Header -->
+            <div class="px-4 py-3.5 bg-tealmed-800 text-white flex items-center gap-3 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base font-bold leading-tight">ระบบสร้างเอกสาร Medabon / MISOMIFE</h1>
+                    <p class="text-[11px] text-tealmed-100">เลือกแผงยา • คำนวณวันเวลา &amp; นัดติดตามผล 7/14 วัน</p>
+                </div>
+            </div>
+
+            <!-- Sidebar Tabs -->
+            <div class="flex border-b border-slate-200 bg-slate-50 px-3 pt-2 gap-1.5 shrink-0">
+                <button type="button" id="tabBtn1" onclick="switchTab(1)" class="flex-1 py-2 px-2.5 text-sm font-bold rounded-t-lg border-b-2 border-tealmed-800 text-tealmed-800 bg-white transition">
+                    1. ตั้งค่าวันเวลา &amp; แผงยา
+                </button>
+                <button type="button" id="tabBtn2" onclick="switchTab(2)" class="flex-1 py-2 px-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">
+                    2. แก้ไขคำแนะนำ
+                </button>
+            </div>
+
+            <!-- Scrollable Controls -->
+            <div class="flex-1 overflow-y-auto custom-scroll p-4 space-y-4">
+
+                <!-- TAB 1: Schedule, Image & Contact Settings -->
+                <div id="tabPanel1" class="space-y-4">
+
+                    <!-- Brand / Blister Pack Selector -->
+                    <section class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-bold text-slate-800">เลือกชนิดแผงยา (SVG ในตัว)</h2>
+                            <label class="inline-flex items-center cursor-pointer gap-2">
+                                <input type="checkbox" id="toggleBlisterImage" checked="" onchange="toggleBlisterVisibility()" class="sr-only peer">
+                                <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-tealmed-800"></div>
+                                <span class="text-xs font-semibold text-slate-600">แสดงภาพ</span>
+                            </label>
+                        </div>
+
+                        <!-- 2 Brand Cards -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="btnBrandMedabon" onclick="selectBrand('medabon')" class="text-left p-2.5 rounded-xl border-2 border-tealmed-800 bg-tealmed-50 transition">
+                                <div class="text-xs font-bold text-tealmed-900">แผงที่ 1: Medabon</div>
+                                <div class="text-[11px] text-slate-600 mt-0.5">เม็ด 1 ด้านบน • เม็ด 2 (2x2) ด้านล่าง</div>
+                            </button>
+                            <button type="button" id="btnBrandMisomife" onclick="selectBrand('misomife')" class="text-left p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition">
+                                <div class="text-xs font-bold text-slate-800">แผงที่ 2: MISOMIFE-FEM</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">เม็ด 1 ตรงกลาง • เม็ด 2 ทั้ง 4 มุม</div>
+                            </button>
+                        </div>
+
+                        <!-- Upload Custom Image -->
+                        <div class="flex items-center gap-2 pt-0.5">
+                            <label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg border border-tealmed-700 text-tealmed-800 bg-white hover:bg-tealmed-50 text-xs font-semibold transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                อัปโหลดภาพแผงยาเอง
+                                <input type="file" id="inputBlisterUpload" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="resetToSvgBlister()" class="py-1.5 px-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                                ใช้ภาพ SVG
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Step 1 Settings -->
+                    <section class="bg-tealmed-50/70 border border-tealmed-200 rounded-xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-bold text-tealmed-800 flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-tealmed-800 text-white text-xs font-bold flex items-center justify-center">1</span>
+                                ขั้นตอนที่ 1: Mifepristone 200 มก.
+                            </h2>
+                            <button type="button" onclick="setStep1Now()" class="text-xs font-semibold text-tealmed-700 hover:underline">ใช้เวลาปัจจุบัน</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">วันที่รับประทาน</label>
+                                <input type="date" id="inputStep1Date" oninput="updateSchedule()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm bg-white focus:ring-2 focus:ring-tealmed-600 focus:border-tealmed-600 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">เวลา</label>
+                                <input type="time" id="inputStep1Time" oninput="updateSchedule()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm bg-white focus:ring-2 focus:ring-tealmed-600 focus:border-tealmed-600 outline-none">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 2 Settings -->
+                    <section class="bg-purplemed-50/70 border border-purplemed-200 rounded-xl p-3.5 space-y-3">
+                        <h2 class="text-sm font-bold text-purplemed-700 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-purplemed-700 text-white text-xs font-bold flex items-center justify-center">2</span>
+                            ขั้นตอนที่ 2: Misoprostol 200 มคก. (4 เม็ด)
+                        </h2>
+
+                        <!-- Interval Quick Buttons -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">ระยะห่างจากยาชุดที่ 1</label>
+                            <div class="grid grid-cols-4 gap-1.5">
+                                <button type="button" data-interval="24" onclick="setIntervalHours(24)" class="interval-btn py-1.5 px-2 rounded-lg text-xs font-bold border border-purplemed-700 bg-purplemed-700 text-white shadow-xs transition">+24 ชม.</button>
+                                <button type="button" data-interval="36" onclick="setIntervalHours(36)" class="interval-btn py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-purplemed-50 transition">+36 ชม.</button>
+                                <button type="button" data-interval="48" onclick="setIntervalHours(48)" class="interval-btn py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-purplemed-50 transition">+48 ชม.</button>
+                                <button type="button" data-interval="custom" onclick="setIntervalHours('custom')" class="interval-btn py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-purplemed-50 transition">กำหนดเอง</button>
+                            </div>
+                        </div>
+
+                        <!-- Custom Step 2 Date/Time -->
+                        <div id="customStep2Box" class="hidden grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">วันที่ (ชุดที่ 2)</label>
+                                <input type="date" id="inputStep2Date" oninput="updateSchedule()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm bg-white focus:ring-2 focus:ring-purplemed-700 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">เวลา (ชุดที่ 2)</label>
+                                <input type="time" id="inputStep2Time" oninput="updateSchedule()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm bg-white focus:ring-2 focus:ring-purplemed-700 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Auto-calculated Summary -->
+                        <div class="bg-white border border-purplemed-200 rounded-lg p-2.5 text-xs space-y-1">
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-600 font-medium">กินยาแก้ปวดล่วงหน้า (30–60 นาที):</span>
+                                <span id="sidePainkillerTime" class="font-bold text-amber-700 text-right">22:35 น. – 23:05 น.</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-600 font-medium">ใช้ยาชุดที่ 2:</span>
+                                <span id="sideStep2Time" class="font-bold text-purplemed-700 text-right">วันอังคารที่ 8 ธันวาคม 2569 เวลา 23:35 น.</span>
+                            </div>
+                        </div>
+
+                        <!-- Route of Administration -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">วิธีใช้ยาชุดที่ 2 (ไฮไลต์บนเอกสาร)</label>
+                            <div class="space-y-1.5">
+                                <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-white cursor-pointer hover:bg-purplemed-50 transition">
+                                    <input type="radio" name="routeMethod" value="sublingual" checked="" onchange="updateRoute()" class="accent-[#5b3a82]">
+                                    <span class="text-xs font-semibold text-slate-800">อมใต้ลิ้น (Sublingual) — 30 นาที แล้วกลืน</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-white cursor-pointer hover:bg-purplemed-50 transition">
+                                    <input type="radio" name="routeMethod" value="buccal" onchange="updateRoute()" class="accent-[#5b3a82]">
+                                    <span class="text-xs font-semibold text-slate-800">อมข้างกระพุ้งแก้ม (Buccal) — ข้างละ 2 เม็ด 30 นาที</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-white cursor-pointer hover:bg-purplemed-50 transition">
+                                    <input type="radio" name="routeMethod" value="vaginal" onchange="updateRoute()" class="accent-[#5b3a82]">
+                                    <span class="text-xs font-semibold text-slate-800">เหน็บช่องคลอด (Vaginal) — สอดลึกและนอนพัก 30 นาที</span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Blister Pack Image Controls -->
+                    <section class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-bold text-slate-800">รูปภาพแผงยา Medabon</h2>
+                            <label class="inline-flex items-center cursor-pointer gap-2">
+                                <input type="checkbox" id="toggleBlisterImage" checked="" onchange="toggleBlisterVisibility()" class="sr-only peer">
+                                <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-tealmed-800"></div>
+                                <span class="text-xs font-semibold text-slate-600">แสดงภาพ</span>
+                            </label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-tealmed-700 text-tealmed-800 bg-white hover:bg-tealmed-50 text-xs font-semibold transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                อัปโหลดภาพแผงยาจริง
+                                <input type="file" id="inputBlisterUpload" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="resetToSvgBlister()" class="py-2 px-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                                ใช้ภาพ SVG
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Contact & Auto Follow-Up Info -->
+                    <section class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+                        <h2 class="text-sm font-bold text-slate-800">ข้อมูลการติดต่อและนัดหมาย</h2>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อสถานพยาบาล / คลินิก</label>
+                            <input type="text" id="inputClinicName" oninput="syncClinicInfo()" placeholder="เช่น คลินิกเวชกรรมเฉพาะทาง..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white focus:ring-2 focus:ring-tealmed-600 outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">แพทย์ผู้ดูแล (ไม่บังคับ)</label>
+                                <input type="text" id="inputDoctorName" oninput="syncClinicInfo()" placeholder="พญ. / นพ. ..." class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm bg-white focus:ring-2 focus:ring-tealmed-600 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">เบอร์โทรศัพท์ติดต่อ</label>
+                                <input type="text" id="inputClinicPhone" oninput="syncClinicInfo()" placeholder="เช่น 02-xxx-xxxx" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm bg-white focus:ring-2 focus:ring-tealmed-600 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- LINE OA Exclusive Checkboxes -->
+                        <div class="bg-white border border-slate-200 rounded-lg p-2.5 space-y-1.5">
+                            <label class="block text-xs font-bold text-tealmed-800">LINE OA ติดต่อคลินิก (เลือกอย่างใดอย่างหนึ่ง)</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-tealmed-50 cursor-pointer transition">
+                                    <input type="checkbox" id="chkLine1" value="@591ufnto" checked="" onchange="selectLineOA(this)" class="w-4 h-4 rounded accent-[#0f5c4d]">
+                                    <span class="text-xs font-bold text-slate-800">@591ufnto</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-tealmed-50 cursor-pointer transition">
+                                    <input type="checkbox" id="chkLine2" value="@166oouft" onchange="selectLineOA(this)" class="w-4 h-4 rounded accent-[#0f5c4d]">
+                                    <span class="text-xs font-bold text-slate-800">@166oouft</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Auto Follow-up Dates (+7 and +14 days from Step 2) -->
+                        <div class="bg-white border border-tealmed-200 rounded-lg p-2.5 space-y-2">
+                            <div class="text-xs font-bold text-tealmed-800">วันเวลานัดตรวจติดตามผล (ดึงอัตโนมัติจากวันใช้ยาชุดที่ 2)</div>
+                            
+                            <!-- Day +7 Row -->
+                            <div class="flex items-center justify-between gap-2 p-1.5 rounded bg-tealmed-50/60 border border-tealmed-100">
+                                <label class="flex items-start gap-2 cursor-pointer flex-1 min-w-0">
+                                    <input type="checkbox" id="chkFollowDay7" checked="" onchange="syncFollowUpDisplay()" class="w-4 h-4 mt-0.5 rounded accent-[#0f5c4d]">
+                                    <div class="text-xs leading-tight">
+                                        <div class="font-bold text-tealmed-900">ครบ 7 วัน (Day +7)</div>
+                                        <div id="sideDay7Date" class="text-[11px] text-slate-600 truncate">วันอังคารที่ 15 ธันวาคม 2569</div>
+                                    </div>
+                                </label>
+                                <input type="time" id="inputDay7Time" oninput="syncFollowUpDisplay()" title="เวลานัด (ไม่บังคับ)" class="w-[95px] rounded border border-slate-300 px-1.5 py-1 text-xs bg-white outline-none focus:ring-1 focus:ring-tealmed-600">
+                            </div>
+
+                            <!-- Day +14 Row -->
+                            <div class="flex items-center justify-between gap-2 p-1.5 rounded bg-purplemed-50/60 border border-purplemed-100">
+                                <label class="flex items-start gap-2 cursor-pointer flex-1 min-w-0">
+                                    <input type="checkbox" id="chkFollowDay14" checked="" onchange="syncFollowUpDisplay()" class="w-4 h-4 mt-0.5 rounded accent-[#5b3a82]">
+                                    <div class="text-xs leading-tight">
+                                        <div class="font-bold text-purplemed-800">ครบ 14 วัน (Day +14)</div>
+                                        <div id="sideDay14Date" class="text-[11px] text-slate-600 truncate">วันอังคารที่ 22 ธันวาคม 2569</div>
+                                    </div>
+                                </label>
+                                <input type="time" id="inputDay14Time" oninput="syncFollowUpDisplay()" title="เวลานัด (ไม่บังคับ)" class="w-[95px] rounded border border-slate-300 px-1.5 py-1 text-xs bg-white outline-none focus:ring-1 focus:ring-purplemed-700">
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- TAB 2: Edit Instructions -->
+                <div id="tabPanel2" class="hidden space-y-3.5">
+                    <div class="bg-tealmed-50 border border-tealmed-200 rounded-lg p-2.5 text-xs text-tealmed-900">
+                        แก้ไขข้อความด้านล่างได้ทันที (แยกบรรทัดละ 1 ข้อสำหรับรายการ) หรือเปิด <strong>"โหมดแก้ไขบนกระดาษ"</strong> เพื่อคลิกพิมพ์บนเอกสาร A4 โดยตรง
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">คำแนะนำก่อนเริ่มขั้นตอนที่ 2 (ยาแก้ปวดและการเตรียมตัว)</label>
+                        <textarea id="editPainkillerNote" rows="3" oninput="syncTextContent()" class="w-full rounded-lg border border-slate-300 p-2 text-xs leading-relaxed focus:ring-2 focus:ring-tealmed-600 outline-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ส่วนที่ 2: อาการปกติที่อาจเกิดขึ้นได้ (บรรทัดละ 1 ข้อ)</label>
+                        <textarea id="editNormalSymptoms" rows="4" oninput="syncTextContent()" class="w-full rounded-lg border border-slate-300 p-2 text-xs leading-relaxed focus:ring-2 focus:ring-tealmed-600 outline-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-alertred-700 mb-1">ส่วนที่ 3: สัญญาณอันตราย / Red Flags (บรรทัดละ 1 ข้อ)</label>
+                        <textarea id="editRedFlags" rows="4" oninput="syncTextContent()" class="w-full rounded-lg border border-alertred-200 bg-alertred-50/30 p-2 text-xs leading-relaxed focus:ring-2 focus:ring-alertred-700 outline-none"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2.5 bg-tealmed-50/50 border border-tealmed-200 rounded-xl p-3">
+                        <div class="text-xs font-bold text-tealmed-800">รายละเอียดข้อความในกรอบ Day +7 และ Day +14</div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">คำแนะนำเมื่อครบ 7 วันหลังใช้ยาชุดที่ 2</label>
+                            <textarea id="editDay7Note" rows="2" oninput="syncTextContent()" class="w-full rounded-lg border border-slate-300 p-2 text-xs bg-white focus:ring-2 focus:ring-tealmed-600 outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">คำแนะนำเมื่อครบ 14 วันหลังใช้ยาชุดที่ 2</label>
+                            <textarea id="editDay14Note" rows="2" oninput="syncTextContent()" class="w-full rounded-lg border border-slate-300 p-2 text-xs bg-white focus:ring-2 focus:ring-purplemed-700 outline-none"></textarea>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ส่วนที่ 4: การดูแลตัวเองเพิ่มเติม (บรรทัดละ 1 ข้อ)</label>
+                        <textarea id="editSelfCare" rows="4" oninput="syncTextContent()" class="w-full rounded-lg border border-slate-300 p-2 text-xs leading-relaxed focus:ring-2 focus:ring-tealmed-600 outline-none"></textarea>
+                    </div>
+
+                    <div class="pt-1">
+                        <button type="button" onclick="openResetModal()" class="w-full py-2 px-3 rounded-lg border border-alertred-200 bg-alertred-50 hover:bg-alertred-100 text-alertred-700 text-xs font-bold transition">
+                            รีเซ็ตข้อความและค่าเริ่มต้นทั้งหมด
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="p-3 border-t border-slate-200 bg-slate-50 flex items-center gap-2 shrink-0">
+                <button type="button" onclick="saveSettings()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-tealmed-800 hover:bg-tealmed-900 text-white text-xs font-bold shadow-sm transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+                    </svg>
+                    บันทึกค่าเริ่มต้น
+                </button>
+                <button type="button" onclick="openResetModal()" class="py-2 px-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
+                    รีเซ็ต
+                </button>
+            </div>
+        </aside>
+
+        <!-- ========================================================= -->
+        <!-- RIGHT PANE: TOP TOOLBAR + LIVE A4 PREVIEW                 -->
+        <!-- ========================================================= -->
+        <section class="flex-1 flex flex-col min-w-0 bg-slate-200/75">
+
+            <!-- Top Action Toolbar (Hidden on Print) -->
+            <div class="no-print bg-white border-b border-slate-200 px-4 py-2.5 sticky top-0 z-10 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2.5">
+
+                    <!-- Left Toolbar: Direct Edit Switch & Save -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="inline-flex items-center cursor-pointer gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-100 transition">
+                            <input type="checkbox" id="toggleDirectEdit" onchange="toggleDirectEditMode()" class="sr-only peer">
+                            <div class="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-tealmed-800"></div>
+                            <span class="text-xs font-bold text-slate-700">โหมดแก้ไขบนกระดาษ</span>
+                        </label>
+
+                        <button type="button" onclick="saveSettings()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-tealmed-700 text-tealmed-800 bg-tealmed-50 hover:bg-tealmed-100 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+                            </svg>
+                            บันทึกค่าเริ่มต้น
+                        </button>
+                    </div>
+
+                    <!-- Right Toolbar: Discreet Switch + Copy LINE + Print PDF -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 rounded-lg cursor-pointer select-none">
+                            <input type="checkbox" id="chkDiscreetMode" class="rounded accent-emerald-600">
+                            <span>Discreet Mode (รักษาความลับ)</span>
+                        </label>
+
+                        <button type="button" onclick="copyLineSummary()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                            </svg>
+                            คัดลอกข้อความส่ง LINE
+                        </button>
+
+                        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-tealmed-800 hover:bg-tealmed-900 text-white shadow-sm transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                            </svg>
+                            พิมพ์ / บันทึกเป็น PDF (A4)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live A4 Paper Preview -->
+            <div class="a4-wrapper flex-1">
+                <article id="a4Sheet" class="a4-sheet">
+
+                    <!-- Main Document Body -->
+                    <div class="space-y-1.5">
+
+                        <!-- HEADER -->
+                        <header class="bg-[#0f5c4d] text-white rounded-lg px-4 py-2 flex items-center justify-between gap-3">
+                            <div>
+                                <h1 id="docMainTitle" class="text-[14.5pt] font-bold leading-tight tracking-tight" contenteditable="false">คำแนะนำการใช้ยา Medabon (เมดาบอน)</h1>
+                                <p class="text-[8.5pt] text-[#d4eee8] mt-0.5" contenteditable="false">(สำหรับใช้ภายใต้การดูแลและคำแนะนำของแพทย์เท่านั้น)</p>
+                            </div>
+                            <div class="shrink-0 text-right border-l border-white/25 pl-3">
+                                <div class="text-[7.5pt] uppercase tracking-wider text-[#a9ddd1] font-semibold">Patient Guide</div>
+                                <div class="text-[9pt] font-bold">1 แผง (1 + 4 เม็ด)</div>
+                            </div>
+                        </header>
+
+                        <!-- SECTION 1: ขั้นตอนการใช้ยา (2-Column Grid) -->
+                        <section>
+                            <h2 class="text-[10.4pt] font-bold text-[#0f5c4d] border-b border-slate-300 pb-0.5 mb-1.5">1. ขั้นตอนและวันเวลาการใช้ยา</h2>
+
+                            <div id="sec1Grid" class="grid grid-cols-12 gap-2 items-stretch">
+
+                                <!-- Left Column: Step 1 & Step 2 Cards -->
+                                <div id="sec1StepsCol" class="col-span-8 flex flex-col gap-1.5">
+
+                                    <!-- Step 1 Card -->
+                                    <div class="border border-[#a9ddd1] bg-[#eef8f6]/60 rounded-lg p-1.5">
+                                        <div class="flex items-center gap-1.5 mb-1">
+                                            <span class="px-1.5 py-0.5 rounded-full bg-[#0f5c4d] text-white text-[7.8pt] font-bold leading-none">1</span>
+                                            <span class="font-bold text-[9.2pt] text-[#0f5c4d]">ขั้นตอนที่ 1: ยาเม็ดใหญ่ 1 เม็ด (มิฟิพริสโตน 200 มก.)</span>
+                                        </div>
+                                        <div class="bg-white border border-[#a9ddd1] rounded px-2 py-0.5 mb-1 flex items-center gap-1.5 text-[8.8pt]">
+                                            <span class="font-bold text-slate-600 shrink-0">วัน-เวลากินยา:</span>
+                                            <span id="docStep1DateTime" class="font-bold text-[#0f5c4d]">วันจันทร์ที่ 7 ธันวาคม 2569 เวลา 23:35 น.</span>
+                                        </div>
+                                        <p class="text-[8.3pt] text-slate-700 leading-snug" contenteditable="false">
+                                            กลืนพร้อมน้ำสะอาด <em>(หากอาเจียนภายใน 30–60 นาทีหลังกินยา ให้ติดต่อแพทย์ทันที)</em>
+                                        </p>
+                                    </div>
+
+                                    <!-- Step 2 Card -->
+                                    <div class="border border-[#d1c1e5] bg-[#f5f2f9]/60 rounded-lg p-1.5 flex-1 flex flex-col justify-between">
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-1">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="px-1.5 py-0.5 rounded-full bg-[#5b3a82] text-white text-[7.8pt] font-bold leading-none">2</span>
+                                                    <span class="font-bold text-[9.2pt] text-[#5b3a82]">ขั้นตอนที่ 2: ยาเม็ดเล็ก 4 เม็ดพร้อมกัน (ไมโซพรอสตอล)</span>
+                                                </div>
+                                                <span id="docStep2Badge" class="text-[7.4pt] font-bold bg-[#e8e0f2] text-[#5b3a82] px-1.5 py-0.5 rounded shrink-0">หลังชุดแรก 24 ชม.</span>
+                                            </div>
+                                            <div class="bg-white border border-[#d1c1e5] rounded px-2 py-0.5 mb-1 flex items-center gap-1.5 text-[8.8pt]">
+                                                <span class="font-bold text-slate-600 shrink-0">วัน-เวลาใช้ยา:</span>
+                                                <span id="docStep2DateTime" class="font-bold text-[#5b3a82]">วันอังคารที่ 8 ธันวาคม 2569 เวลา 23:35 น.</span>
+                                            </div>
+                                            <!-- Route List -->
+                                            <ul class="space-y-0.5 text-[8.3pt] mt-1">
+                                                <li id="docRouteSublingual" class="flex items-start gap-1.5 px-1.5 py-0.5 rounded bg-[#e8e0f2] text-slate-900 ring-1 ring-[#5b3a82]/40">
+                                                    <span class="r-check inline-flex items-center justify-center w-3.5 h-3.5 mt-0.5 border border-slate-400 rounded-[2px] text-[7.2pt] font-bold shrink-0 bg-[#5b3a82] text-white border-[#5b3a82]">✓</span>
+                                                    <span><strong>อมใต้ลิ้น:</strong> อมไว้ใต้ลิ้นนาน 30 นาที แล้วกลืนเศษยาที่เหลือพร้อมน้ำ</span>
+                                                </li>
+                                                <li id="docRouteBuccal" class="flex items-start gap-1.5 px-1.5 py-0.5 rounded text-slate-500">
+                                                    <span class="r-check inline-flex items-center justify-center w-3.5 h-3.5 mt-0.5 border border-slate-400 rounded-[2px] text-[7.2pt] font-bold shrink-0"></span>
+                                                    <span><strong>อมข้างกระพุ้งแก้ม:</strong> วางข้างละ 2 เม็ด นาน 30 นาที แล้วกลืนเศษยาที่เหลือ</span>
+                                                </li>
+                                                <li id="docRouteVaginal" class="flex items-start gap-1.5 px-1.5 py-0.5 rounded text-slate-500">
+                                                    <span class="r-check inline-flex items-center justify-center w-3.5 h-3.5 mt-0.5 border border-slate-400 rounded-[2px] text-[7.2pt] font-bold shrink-0"></span>
+                                                    <span><strong>เหน็บช่องคลอด:</strong> ล้างมือสะอาด สอดยา 4 เม็ดให้ลึกที่สุด นอนพัก 30 นาที</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <!-- Painkiller Box -->
+                                        <div class="mt-1 bg-amber-50 border border-amber-200 rounded px-2 py-1 text-[8.1pt] text-slate-800">
+                                            <div class="font-bold text-amber-900">
+                                                กินยาแก้ปวดล่วงหน้า (30–60 นาที): <span id="docPainkillerTime" class="text-slate-900 underline decoration-amber-400">22:35 น. – 23:05 น.</span>
+                                            </div>
+                                            <div id="docPainkillerNote" class="text-[7.9pt] text-slate-700 leading-snug mt-0.5" contenteditable="false">รับประทานยาแก้ปวดกลุ่ม NSAIDs (เช่น Ibuprofen 400–800 มก. หากไม่แพ้ยา) ล่วงหน้า 30–60 นาที หรือ พาราเซตามอล พร้อมเตรียมผ้าอนามัยแบบแผ่นขนาดกลางคืนและน้ำดื่ม</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column: Blister Pack Visual & Legend -->
+                                <div id="sec1ImageCol" class="col-span-4 border border-slate-200 bg-slate-50 rounded-lg p-2 flex flex-col justify-between items-center">
+                                    <div id="docBlisterTitle" class="text-[8.3pt] font-bold text-slate-700 mb-1">แผงยา Medabon (1 แผง)</div>
+
+                                    <!-- Image / SVG Container -->
+                                    <div class="w-full flex-1 flex items-center justify-center overflow-hidden rounded bg-white border border-slate-200 p-1">
+                                        <!-- Built-in SVG 1: Medabon -->
+                                        <svg id="blisterSvgMedabon" viewBox="0 0 180 218" class="w-full max-h-[146px] h-auto" xmlns="http://www.w3.org/2000/svg" aria-label="แผนผังแผงยา Medabon">
+                                            <rect x="12" y="6" width="156" height="206" rx="14" fill="#d9dfe6" stroke="#94a3b8" stroke-width="2"></rect>
+                                            <rect x="18" y="12" width="144" height="194" rx="10" fill="#eef2f6" stroke="#cbd5e1" stroke-width="1"></rect>
+                                            <!-- Perforation Lines -->
+                                            <line x1="18" y1="88" x2="162" y2="88" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"></line>
+                                            <line x1="90" y1="88" x2="90" y2="206" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"></line>
+                                            <line x1="18" y1="147" x2="162" y2="147" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"></line>
+                                            <!-- Top Section: Mifepristone -->
+                                            <text x="90" y="25" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155" font-family="Sarabun, sans-serif">Mifepristone 200 mg</text>
+                                            <circle cx="90" cy="54" r="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></circle>
+                                            <circle cx="90" cy="54" r="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"></circle>
+                                            <circle cx="90" cy="54" r="10.5" fill="#0f5c4d"></circle>
+                                            <text x="90" y="58.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="Sarabun, sans-serif">1</text>
+                                            <text x="134" y="81" text-anchor="middle" font-size="6.2" font-weight="700" fill="#475569" transform="rotate(-32 134 81)" font-family="Sarabun, sans-serif">PEEL HERE</text>
+                                            <!-- Bottom Section: Misoprostol 2x2 -->
+                                            <text x="90" y="99" text-anchor="middle" font-size="7.2" font-weight="700" fill="#475569" font-family="Sarabun, sans-serif">Misoprostol 200 mcg</text>
+                                            <rect x="29" y="106" width="46" height="29" rx="14.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"></rect>
+                                            <circle cx="52" cy="120.5" r="9.5" fill="#5b3a82"></circle>
+                                            <text x="52" y="124.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" font-family="Sarabun, sans-serif">2</text>
+
+                                            <rect x="105" y="106" width="46" height="29" rx="14.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"></rect>
+                                            <circle cx="128" cy="120.5" r="9.5" fill="#5b3a82"></circle>
+                                            <text x="128" y="124.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" font-family="Sarabun, sans-serif">2</text>
+
+                                            <text x="74" y="143" text-anchor="middle" font-size="5.6" font-weight="700" fill="#64748b" font-family="Sarabun, sans-serif">PEEL HERE</text>
+                                            <text x="106" y="143" text-anchor="middle" font-size="5.6" font-weight="700" fill="#64748b" font-family="Sarabun, sans-serif">PEEL HERE</text>
+
+                                            <rect x="29" y="160" width="46" height="29" rx="14.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"></rect>
+                                            <circle cx="52" cy="174.5" r="9.5" fill="#5b3a82"></circle>
+                                            <text x="52" y="178.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" font-family="Sarabun, sans-serif">2</text>
+
+                                            <rect x="105" y="160" width="46" height="29" rx="14.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"></rect>
+                                            <circle cx="128" cy="174.5" r="9.5" fill="#5b3a82"></circle>
+                                            <text x="128" y="178.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" font-family="Sarabun, sans-serif">2</text>
+                                        </svg>
+
+                                        <!-- Built-in SVG 2: MISOMIFE-FEM COMBO -->
+                                        <svg id="blisterSvgMisomife" viewBox="0 0 180 218" class="hidden w-full max-h-[146px] h-auto" xmlns="http://www.w3.org/2000/svg" aria-label="แผนผังแผงยา MISOMIFE-FEM COMBO">
+                                            <defs>
+                                                <pattern id="foilGrid" width="6" height="6" patternUnits="userSpaceOnUse">
+                                                    <path d="M 6 0 L 0 0 0 6" fill="none" stroke="#cbd5e1" stroke-width="0.6"></path>
+                                                </pattern>
+                                            </defs>
+                                            <!-- Rounded Silver Foil Outer -->
+                                            <rect x="10" y="6" width="160" height="206" rx="18" fill="#dfe4ea" stroke="#94a3b8" stroke-width="2"></rect>
+                                            <rect x="15" y="11" width="150" height="196" rx="14" fill="url(#foilGrid)" stroke="#cbd5e1" stroke-width="1"></rect>
+                                            <rect x="23" y="19" width="134" height="180" rx="10" fill="#eef2f6" fill-opacity="0.88"></rect>
+
+                                            <!-- Top-Left MISO (#2) -->
+                                            <circle cx="46" cy="44" r="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"></circle>
+                                            <text x="46" y="37" text-anchor="middle" font-size="8" font-weight="800" fill="#334155" font-family="Sarabun, sans-serif">MISO</text>
+                                            <circle cx="46" cy="50" r="9.5" fill="#5b3a82"></circle>
+                                            <text x="46" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" font-family="Sarabun, sans-serif">2</text>
+                                            <text x="73" y="46" text-anchor="middle" font-size="6.2" font-weight="700" fill="#475569" transform="rotate(90 73 46)" font-family="Sarabun, sans-serif">open</text>
+
+                                            <!-- Top-Right MISO (#2) -->
+                                            <circle cx="134" cy="44" r="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"></circle>
+                                            <text x="134" y="37" text-anchor="middle" font-size="8" font-weight="800" fill="#334155" font-family="Sarabun, sans-serif">MISO</text>
+                                            <circle cx="134" cy="50" r="9.5" fill="#5b3a82"></circle>
+                                            <text x="134" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" font-family="Sarabun, sans-serif">2</text>
+                                            <text x="107" y="46" text-anchor="middle" font-size="6.2" font-weight="700" fill="#475569" transform="rotate(-90 107 46)" font-family="Sarabun, sans-serif">open</text>
+
+                                            <!-- Center Large MIFE (#1) -->
+                                            <circle cx="90" cy="101" r="24" fill="#ffffff" stroke="#94a3b8" stroke-width="2"></circle>
+                                            <circle cx="90" cy="101" r="19" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"></circle>
+                                            <text x="90" y="94" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b" font-family="Sarabun, sans-serif">MIFE</text>
+                                            <circle cx="90" cy="108" r="10" fill="#0f5c4d"></circle>
+                                            <text x="90" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Sarabun, sans-serif">1</text>
+
+                                            <!-- Brand Text Below Center -->
+                                            <text x="90" y="135" text-anchor="middle" font-size="7" font-weight="800" fill="#334155" font-family="Sarabun, sans-serif">MISOMIFE-FEM</text>
+                                            <text x="90" y="145" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8" font-family="Sarabun, sans-serif">COMBO</text>
+
+                                            <!-- Bottom-Left MISO (#2) -->
+                                            <circle cx="46" cy="174" r="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"></circle>
+                                            <text x="46" y="167" text-anchor="middle" font-size="8" font-weight="800" fill="#334155" font-family="Sarabun, sans-serif">MISO</text>
+                                            <circle cx="46" cy="180" r="9.5" fill="#5b3a82"></circle>
+                                            <text x="46" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" font-family="Sarabun, sans-serif">2</text>
+                                            <text x="73" y="176" text-anchor="middle" font-size="6.2" font-weight="700" fill="#475569" transform="rotate(90 73 176)" font-family="Sarabun, sans-serif">open</text>
+
+                                            <!-- Bottom-Right MISO (#2) -->
+                                            <circle cx="134" cy="174" r="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"></circle>
+                                            <text x="134" y="167" text-anchor="middle" font-size="8" font-weight="800" fill="#334155" font-family="Sarabun, sans-serif">MISO</text>
+                                            <circle cx="134" cy="180" r="9.5" fill="#5b3a82"></circle>
+                                            <text x="134" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" font-family="Sarabun, sans-serif">2</text>
+                                            <text x="107" y="176" text-anchor="middle" font-size="6.2" font-weight="700" fill="#475569" transform="rotate(-90 107 176)" font-family="Sarabun, sans-serif">open</text>
+
+                                            <!-- Bottom Center DKT -->
+                                            <text x="90" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#475569" font-family="Sarabun, sans-serif">dkt</text>
+                                            <text x="90" y="184" text-anchor="middle" font-size="4.6" font-weight="700" fill="#64748b" font-family="Sarabun, sans-serif">INTERNATIONAL</text>
+                                        </svg>
+
+                                        <!-- Uploaded Custom Photo -->
+                                        <img id="blisterUploadedImg" src="" alt="แผงยา" class="hidden max-h-[146px] w-auto object-contain rounded">
+                                    </div>
+
+                                    <!-- Legend -->
+                                    <div class="w-full mt-1.5 space-y-0.5 text-[7.5pt] leading-tight">
+                                        <div class="flex items-start gap-1.5">
+                                            <span class="w-3.5 h-3.5 rounded-full bg-[#0f5c4d] text-white font-bold flex items-center justify-center shrink-0 text-[6.8pt] mt-0.5">1</span>
+                                            <div><strong class="text-[#0f5c4d]">มิฟิพริสโตน (Mifepristone)</strong> 200 มิลลิกรัม • 1 เม็ดต่อแผง</div>
+                                        </div>
+                                        <div class="flex items-start gap-1.5">
+                                            <span class="w-3.5 h-3.5 rounded-full bg-[#5b3a82] text-white font-bold flex items-center justify-center shrink-0 text-[6.8pt] mt-0.5">2</span>
+                                            <div><strong class="text-[#5b3a82]">ไมโซพรอสตอล (Misoprostol)</strong> 200 ไมโครกรัม • 4 เม็ดต่อแผง</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- SECTION 2: อาการปกติที่อาจเกิดขึ้นได้ -->
+                        <section>
+                            <h2 class="text-[10.2pt] font-bold text-[#0f5c4d] border-b border-slate-300 pb-0.5 mb-1">2. อาการปกติที่อาจเกิดขึ้นได้</h2>
+                            <ul id="docNormalSymptoms" class="list-disc pl-4 space-y-0.5 text-[8.5pt] text-slate-800" contenteditable="false"><li><strong>หลังใช้ยาเม็ดที่ 1:</strong> ส่วนใหญ่มักไม่มีอาการ หรืออาจมีคลื่นไส้เล็กน้อย ปวดหน่วงท้องน้อย หรือมีเลือดออกกะปริดกะปรอย (แม้มีเลือดออกแล้วต้องใช้ยาชุดที่ 2 ให้ครบ)</li><li><strong>หลังใช้ยาชุดที่ 2:</strong> ปวดบีบท้องน้อยและมีเลือดออกมากกว่าประจำเดือนปกติ (มักเริ่มใน 1–4 ชม. และออกมากสุดใน 4–6 ชม. แรก) อาจมีลิ่มเลือด ไข้ต่ำๆ หนาวสั่น คลื่นไส้ หรือท้องเสียชั่วคราว มักหายเองใน 24 ชม.</li></ul>
+                        </section>
+
+                        <!-- SECTION 3: สัญญาณอันตราย (Red Flags) -->
+                        <section class="bg-[#fef2f2] border border-[#fecaca] border-l-[4px] border-l-[#b91c1c] rounded-r-lg px-3 py-1.5">
+                            <h2 class="text-[10pt] font-bold text-[#b91c1c] border-b border-[#fca5a5] pb-0.5 mb-1">3. สัญญาณอันตราย (ต้องรีบพบแพทย์ทันที)</h2>
+                            <ol id="docRedFlags" class="list-decimal pl-4 space-y-0.5 text-[8.5pt] text-slate-900" contenteditable="false"><li><strong>เลือดออกมากผิดปกติ:</strong> ชุ่มผ้าอนามัยขนาดใหญ่เต็มแผ่นตั้งแต่ 2 แผ่นต่อชั่วโมง ติดต่อกันนาน 2 ชั่วโมงขึ้นไป หรือมีอาการหน้ามืด วิงเวียน ใจสั่น</li><li><strong>สัญญาณการติดเชื้อ:</strong> มีไข้สูง (&gt;= 38°C) หรือหนาวสั่นเกิน 24 ชั่วโมงหลังใช้ยาชุดที่ 2 หรือมีตกขาว/เลือดกลิ่นเหม็นผิดปกติ</li><li><strong>ปวดท้องรุนแรง:</strong> ปวดท้องน้อยมากจนทนไม่ไหวแม้รับประทานยาแก้ปวดแล้ว หรืออาการปวดรุนแรงขึ้นเรื่อยๆ</li><li><strong>ไม่มีเลือดออก:</strong> ไม่มีเลือดออกทางช่องคลอดเลยภายใน 24–48 ชั่วโมงหลังใช้ยาชุดที่ 2 อาจเป็นสัญญาณของการยุติการตั้งครรภ์ไม่สำเร็จให้แจ้งแพทย์</li></ol>
+                        </section>
+
+                        <!-- SECTION 4: การดูแลตัวเองและการติดตามผล (Day +7 & Day +14 Cards) -->
+                        <section>
+                            <h2 class="text-[10.2pt] font-bold text-[#0f5c4d] border-b border-slate-300 pb-0.5 mb-1">4. การดูแลตัวเองและการติดตามผล</h2>
+
+                            <!-- 2 Side-by-Side Milestone Cards -->
+                            <div class="grid grid-cols-2 gap-2 mb-1.5">
+                                <!-- Card 1: +7 Days -->
+                                <div class="bg-[#eef8f6]/50 border border-[#a9ddd1] border-t-[3px] border-t-[#0f5c4d] rounded px-2.5 py-1.5">
+                                    <div class="flex items-center justify-between gap-1 mb-0.5">
+                                        <span class="text-[8.3pt] font-bold text-[#0f5c4d]">ครบ 7 วันหลังใช้ยาชุดที่ 2</span>
+                                        <span class="text-[7.2pt] font-bold bg-[#0f5c4d] text-white px-1.5 py-0.2 rounded">Day +7</span>
+                                    </div>
+                                    <div id="docDay7Date" class="text-[8.9pt] font-bold text-slate-900 mb-0.5">วันอังคารที่ 15 ธันวาคม 2569</div>
+                                    <p id="docDay7Note" class="text-[7.9pt] text-slate-700 leading-snug" contenteditable="false">ประเมินอาการเบื้องต้น ปริมาณเลือดควรค่อยๆ ลดลง อาการคลื่นไส้หรือคัดตึงเต้านมลดลงชัดเจน ตรวจการตั้งครรภ์ด้วยตนเองขีดที่ 2 สีจะจางลง หากอาการ หรือการตรวจปัสสาวะไม่เป็นไปตามที่แนะนำ ให้ติดต่อคลินิก</p>
+                                </div>
+
+                                <!-- Card 2: +14 Days -->
+                                <div class="bg-[#f5f2f9]/50 border border-[#d1c1e5] border-t-[3px] border-t-[#5b3a82] rounded px-2.5 py-1.5">
+                                    <div class="flex items-center justify-between gap-1 mb-0.5">
+                                        <span class="text-[8.3pt] font-bold text-[#5b3a82]">ครบ 14 วันหลังใช้ยาชุดที่ 2</span>
+                                        <span class="text-[7.2pt] font-bold bg-[#5b3a82] text-white px-1.5 py-0.2 rounded">Day +14</span>
+                                    </div>
+                                    <div id="docDay14Date" class="text-[8.9pt] font-bold text-slate-900 mb-0.5">วันอังคารที่ 22 ธันวาคม 2569</div>
+                                    <p id="docDay14Note" class="text-[7.9pt] text-slate-700 leading-snug" contenteditable="false">ตรวจปัสสาวะเพื่อยืนยันว่าการรักษาสมบูรณ์ ควรขึ้น 1 ขีด หรือขีดที่ 2 จางลงมากๆ หากยังเท่าเดิมให้ติดต่อคลินิกด่วน วางแผนการคุมกำเนิดต่อเนื่อง</p>
+                                </div>
+                            </div>
+
+                            <!-- Self-care Bullets -->
+                            <ul id="docSelfCare" class="list-disc pl-4 space-y-0.5 text-[8.4pt] text-slate-800" contenteditable="false"><li><strong>ป้องกันการติดเชื้อ:</strong> ช่วงที่มีเลือดออก (หรืออย่างน้อย 1–2 สัปดาห์) งดมีเพศสัมพันธ์ งดผ้าอนามัยแบบสอด งดสวนล้างช่องคลอด และงดแช่น้ำ/ว่ายน้ำ</li><li><strong>การตรวจปัสสาวะ:</strong> ให้ตรวจหลังใช้ยาชุดที่ 2 7 วัน และ 14 วัน ตามคำแนะนำ</li><li><strong>การคุมกำเนิด:</strong> ไข่สามารถตกได้เร็วภายใน 1–2 สัปดาห์ หากยังไม่พร้อมตั้งครรภ์ควรเริ่มวิธีคุมกำเนิดทันทีหรือตามคำแนะนำของแพทย์</li></ul>
+                        </section>
+
+                        <!-- BOTTOM BOX: ข้อมูลการติดต่อและนัดหมาย -->
+                        <section class="border border-slate-300 rounded-lg px-3 py-1.5 bg-slate-50/80 text-[8.6pt]">
+                            <div class="font-bold text-[#0f5c4d] text-[9pt] mb-1">ข้อมูลการติดต่อและนัดหมาย</div>
+                            <div class="grid grid-cols-2 gap-x-4 gap-y-1">
+                                <div class="flex gap-1.5">
+                                    <span class="font-bold text-slate-700 shrink-0">สถานพยาบาล / คลินิก:</span>
+                                    <span id="docClinicName" class="text-slate-900 border-b border-dotted border-slate-400 flex-1" contenteditable="false"> </span>
+                                </div>
+                                <div class="flex gap-1.5">
+                                    <span class="font-bold text-slate-700 shrink-0">เบอร์โทรศัพท์ติดต่อ:</span>
+                                    <span id="docClinicPhone" class="text-slate-900 border-b border-dotted border-slate-400 flex-1" contenteditable="false"> </span>
+                                </div>
+                                <div id="docDoctorRow" class="hidden flex gap-1.5">
+                                    <span class="font-bold text-slate-700 shrink-0">แพทย์ผู้ดูแล:</span>
+                                    <span id="docDoctorName" class="text-slate-900 border-b border-dotted border-slate-400 flex-1" contenteditable="false"></span>
+                                </div>
+                                <!-- LINE OA Checkboxes Display -->
+                                <div id="docLineCol" class="col-span-2 flex items-center gap-3 pt-0.5">
+                                    <span class="font-bold text-slate-700 shrink-0">LINE OA ติดต่อคลินิก:</span>
+                                    <div class="flex items-center gap-4">
+                                        <span id="docLineOpt1" class="inline-flex items-center gap-1.5 font-bold text-[#0f5c4d]">
+                                            <span class="line-box inline-flex items-center justify-center w-3.5 h-3.5 border border-[#0f5c4d] bg-[#0f5c4d] text-white rounded-[2px] text-[7.5pt] leading-none">✓</span>
+                                            <span>@591ufnto</span>
+                                        </span>
+                                        <span id="docLineOpt2" class="inline-flex items-center gap-1.5 text-slate-400">
+                                            <span class="line-box inline-flex items-center justify-center w-3.5 h-3.5 border border-slate-400 bg-white text-transparent rounded-[2px] text-[7.5pt] leading-none">✓</span>
+                                            <span>@166oouft</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <!-- Auto Follow-up Dates Display -->
+                                <div class="col-span-2 flex items-start gap-1.5 pt-0.5 border-t border-slate-200 mt-0.5">
+                                    <span class="font-bold text-slate-700 shrink-0">วันเวลานัดตรวจติดตามผล:</span>
+                                    <div id="docFollowUpSummary" class="font-bold text-[#0f5c4d] flex-1 leading-snug" contenteditable="false"><div>• ครบ 7 วัน: วันอังคารที่ 15 ธันวาคม 2569</div><div>• ครบ 14 วัน: วันอังคารที่ 22 ธันวาคม 2569</div></div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Footer -->
+                    <footer class="pt-1 border-t border-slate-200 flex justify-between items-center text-[7.5pt] text-slate-500">
+                        <span id="docFooterText">เอกสารคำแนะนำการใช้ยา Medabon (เมดาบอน) — สำหรับใช้ภายใต้การดูแลของแพทย์</span>
+                        <span>หน้า 1 / 1</span>
+                    </footer>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 text-xs font-semibold">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toastMsg">เรียบร้อยแล้ว</span>
+        </div>
+    </div>
+
+    <!-- Custom Reset Modal (No confirm()) -->
+    <div id="resetModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-alertred-100 text-alertred-700 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-900">ยืนยันการรีเซ็ตค่าเริ่มต้น?</h3>
+                    <p class="text-xs text-slate-600 mt-1">ข้อมูลคลินิก LINE OA และคำแนะนำที่บันทึกไว้จะถูกล้างกลับเป็นค่ามาตรฐานทั้งหมด</p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeResetModal()" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">ยกเลิก</button>
+                <button type="button" onclick="confirmReset()" class="px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-alertred-700 hover:bg-alertred-800 transition">ยืนยันรีเซ็ต</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // Constants & Default Content
+        // ==========================================
+        const STORAGE_KEY = 'medabon_guide_app_v4';
+
+        const DEFAULTS = {
+            brand: 'medabon', // 'medabon' | 'misomife'
+            painkillerNote: 'รับประทานยาแก้ปวดกลุ่ม NSAIDs (เช่น Ibuprofen 400–800 มก. หากไม่แพ้ยา) ล่วงหน้า 30–60 นาที หรือ พาราเซตามอล พร้อมเตรียมผ้าอนามัยแบบแผ่นขนาดกลางคืนและน้ำดื่ม',
+            normalSymptoms: [
+                'หลังใช้ยาเม็ดที่ 1: ส่วนใหญ่มักไม่มีอาการ หรืออาจมีคลื่นไส้เล็กน้อย ปวดหน่วงท้องน้อย หรือมีเลือดออกกะปริดกะปรอย (แม้มีเลือดออกแล้วต้องใช้ยาชุดที่ 2 ให้ครบ)',
+                'หลังใช้ยาชุดที่ 2: ปวดบีบท้องน้อยและมีเลือดออกมากกว่าประจำเดือนปกติ (มักเริ่มใน 1–4 ชม. และออกมากสุดใน 4–6 ชม. แรก) อาจมีลิ่มเลือด ไข้ต่ำๆ หนาวสั่น คลื่นไส้ หรือท้องเสียชั่วคราว มักหายเองใน 24 ชม.'
+            ].join('\n'),
+            redFlags: [
+                'เลือดออกมากผิดปกติ: ชุ่มผ้าอนามัยขนาดใหญ่เต็มแผ่นตั้งแต่ 2 แผ่นต่อชั่วโมง ติดต่อกันนาน 2 ชั่วโมงขึ้นไป หรือมีอาการหน้ามืด วิงเวียน ใจสั่น',
+                'สัญญาณการติดเชื้อ: มีไข้สูง (>= 38°C) หรือหนาวสั่นเกิน 24 ชั่วโมงหลังใช้ยาชุดที่ 2 หรือมีตกขาว/เลือดกลิ่นเหม็นผิดปกติ',
+                'ปวดท้องรุนแรง: ปวดท้องน้อยมากจนทนไม่ไหวแม้รับประทานยาแก้ปวดแล้ว หรืออาการปวดรุนแรงขึ้นเรื่อยๆ',
+                'ไม่มีเลือดออก: ไม่มีเลือดออกทางช่องคลอดเลยภายใน 24–48 ชั่วโมงหลังใช้ยาชุดที่ 2 อาจเป็นสัญญาณของการยุติการตั้งครรภ์ไม่สำเร็จให้แจ้งแพทย์'
+            ].join('\n'),
+            day7Note: 'ประเมินอาการเบื้องต้น ปริมาณเลือดควรค่อยๆ ลดลง อาการคลื่นไส้หรือคัดตึงเต้านมลดลงชัดเจน ตรวจการตั้งครรภ์ด้วยตนเองขีดที่ 2 สีจะจางลง หากอาการ หรือการตรวจปัสสาวะไม่เป็นไปตามที่แนะนำ ให้ติดต่อคลินิก',
+            day14Note: 'ตรวจปัสสาวะเพื่อยืนยันว่าการรักษาสมบูรณ์ ควรขึ้น 1 ขีด หรือขีดที่ 2 จางลงมากๆ หากยังเท่าเดิมให้ติดต่อคลินิกด่วน วางแผนการคุมกำเนิดต่อเนื่อง',
+            selfCare: [
+                'ป้องกันการติดเชื้อ: ช่วงที่มีเลือดออก (หรืออย่างน้อย 1–2 สัปดาห์) งดมีเพศสัมพันธ์ งดผ้าอนามัยแบบสอด งดสวนล้างช่องคลอด และงดแช่น้ำ/ว่ายน้ำ',
+                'การตรวจปัสสาวะ: ให้ตรวจหลังใช้ยาชุดที่ 2 7 วัน และ 14 วัน ตามคำแนะนำ',
+                'การคุมกำเนิด: ไข่สามารถตกได้เร็วภายใน 1–2 สัปดาห์ หากยังไม่พร้อมตั้งครรภ์ควรเริ่มวิธีคุมกำเนิดทันทีหรือตามคำแนะนำของแพทย์'
+            ].join('\n'),
+            clinicName: '',
+            doctorName: '',
+            clinicPhone: '',
+            selectedLineOA: '@591ufnto',
+            showDay7: true,
+            showDay14: true,
+            day7Time: '',
+            day14Time: ''
+        };
+
+        const THAI_DAYS = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+        const THAI_MONTHS = [
+            'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+            'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+        ];
+
+        let currentBrand = 'medabon';
+        let hasCustomUploadedImage = false;
+        let currentInterval = 24;
+        let cachedDay7Date = null;
+        let cachedDay14Date = null;
+
+        // ==========================================
+        // Date Formatting Utilities
+        // ==========================================
+        function pad2(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function formatThaiDateTime(dt) {
+            if (!dt || isNaN(dt.getTime())) return '-';
+            return `วัน${THAI_DAYS[dt.getDay()]}ที่ ${dt.getDate()} ${THAI_MONTHS[dt.getMonth()]} ${dt.getFullYear() + 543} เวลา ${pad2(dt.getHours())}:${pad2(dt.getMinutes())} น.`;
+        }
+
+        function formatThaiDateOnly(dt) {
+            if (!dt || isNaN(dt.getTime())) return '-';
+            return `วัน${THAI_DAYS[dt.getDay()]}ที่ ${dt.getDate()} ${THAI_MONTHS[dt.getMonth()]} ${dt.getFullYear() + 543}`;
+        }
+
+        function formatTimeOnly(dt) {
+            if (!dt || isNaN(dt.getTime())) return '-';
+            return `${pad2(dt.getHours())}:${pad2(dt.getMinutes())} น.`;
+        }
+
+        function toDateInput(dt) {
+            return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+        }
+
+        function toTimeInput(dt) {
+            return `${pad2(dt.getHours())}:${pad2(dt.getMinutes())}`;
+        }
+
+        // ==========================================
+        // Initialization
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSettings();
+            selectBrand(currentBrand);
+            setStep1Now();
+            setIntervalHours(24);
+            updateRoute();
+            syncClinicInfo();
+            syncLineOADisplay();
+            syncTextContent();
+        });
+
+        // ==========================================
+        // Brand / Blister Pack Selector
+        // ==========================================
+        function selectBrand(brand) {
+            currentBrand = brand === 'misomife' ? 'misomife' : 'medabon';
+
+            const btnM = document.getElementById('btnBrandMedabon');
+            const btnC = document.getElementById('btnBrandMisomife');
+
+            if (currentBrand === 'medabon') {
+                btnM.className = 'text-left p-2.5 rounded-xl border-2 border-tealmed-800 bg-tealmed-50 transition';
+                btnC.className = 'text-left p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition';
+                document.getElementById('docMainTitle').textContent = 'คำแนะนำการใช้ยา Medabon (เมดาบอน)';
+                document.getElementById('docBlisterTitle').textContent = 'แผงยา Medabon (1 แผง)';
+                document.getElementById('docFooterText').textContent = 'เอกสารคำแนะนำการใช้ยา Medabon (เมดาบอน) — สำหรับใช้ภายใต้การดูแลของแพทย์';
+            } else {
+                btnC.className = 'text-left p-2.5 rounded-xl border-2 border-tealmed-800 bg-tealmed-50 transition';
+                btnM.className = 'text-left p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition';
+                document.getElementById('docMainTitle').textContent = 'คำแนะนำการใช้ยา MISOMIFE-FEM COMBO';
+                document.getElementById('docBlisterTitle').textContent = 'แผงยา MISOMIFE-FEM COMBO';
+                document.getElementById('docFooterText').textContent = 'เอกสารคำแนะนำการใช้ยา MISOMIFE-FEM COMBO — สำหรับใช้ภายใต้การดูแลของแพทย์';
+            }
+
+            if (!hasCustomUploadedImage) {
+                renderActiveSvg();
+            }
+        }
+
+        function renderActiveSvg() {
+            const svgM = document.getElementById('blisterSvgMedabon');
+            const svgC = document.getElementById('blisterSvgMisomife');
+            const img = document.getElementById('blisterUploadedImg');
+
+            img.classList.add('hidden');
+            if (currentBrand === 'medabon') {
+                svgM.classList.remove('hidden');
+                svgC.classList.add('hidden');
+            } else {
+                svgC.classList.remove('hidden');
+                svgM.classList.add('hidden');
+            }
+        }
+
+        // ==========================================
+        // Tab Switching
+        // ==========================================
+        function switchTab(tabIndex) {
+            const p1 = document.getElementById('tabPanel1');
+            const p2 = document.getElementById('tabPanel2');
+            const b1 = document.getElementById('tabBtn1');
+            const b2 = document.getElementById('tabBtn2');
+
+            if (tabIndex === 1) {
+                p1.classList.remove('hidden');
+                p2.classList.add('hidden');
+                b1.className = 'flex-1 py-2 px-2.5 text-sm font-bold rounded-t-lg border-b-2 border-tealmed-800 text-tealmed-800 bg-white transition';
+                b2.className = 'flex-1 py-2 px-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition';
+            } else {
+                p1.classList.add('hidden');
+                p2.classList.remove('hidden');
+                b2.className = 'flex-1 py-2 px-2.5 text-sm font-bold rounded-t-lg border-b-2 border-tealmed-800 text-tealmed-800 bg-white transition';
+                b1.className = 'flex-1 py-2 px-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition';
+            }
+        }
+
+        // ==========================================
+        // Schedule & +7/+14 Days Follow-up Logic
+        // ==========================================
+        function setStep1Now() {
+            const now = new Date();
+            now.setMinutes(Math.ceil(now.getMinutes() / 5) * 5, 0, 0);
+            document.getElementById('inputStep1Date').value = toDateInput(now);
+            document.getElementById('inputStep1Time').value = toTimeInput(now);
+            updateSchedule();
+        }
+
+        function setIntervalHours(val) {
+            currentInterval = val;
+            document.querySelectorAll('.interval-btn').forEach(btn => {
+                const active = String(btn.dataset.interval) === String(val);
+                if (active) {
+                    btn.className = 'interval-btn py-1.5 px-2 rounded-lg text-xs font-bold border border-purplemed-700 bg-purplemed-700 text-white shadow-xs transition';
+                } else {
+                    btn.className = 'interval-btn py-1.5 px-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-purplemed-50 transition';
+                }
+            });
+
+            const customBox = document.getElementById('customStep2Box');
+            if (val === 'custom') {
+                customBox.classList.remove('hidden');
+                if (!document.getElementById('inputStep2Date').value) {
+                    const s1 = getStep1DateObj();
+                    if (s1) {
+                        const s2 = new Date(s1.getTime() + 24 * 3600 * 1000);
+                        document.getElementById('inputStep2Date').value = toDateInput(s2);
+                        document.getElementById('inputStep2Time').value = toTimeInput(s2);
+                    }
+                }
+            } else {
+                customBox.classList.add('hidden');
+            }
+            updateSchedule();
+        }
+
+        function getStep1DateObj() {
+            const d = document.getElementById('inputStep1Date').value;
+            const t = document.getElementById('inputStep1Time').value;
+            if (!d || !t) return null;
+            return new Date(`${d}T${t}:00`);
+        }
+
+        function getStep2DateObj(s1) {
+            if (currentInterval === 'custom') {
+                const d = document.getElementById('inputStep2Date').value;
+                const t = document.getElementById('inputStep2Time').value;
+                if (!d || !t) return null;
+                return new Date(`${d}T${t}:00`);
+            }
+            if (!s1) return null;
+            return new Date(s1.getTime() + Number(currentInterval) * 3600 * 1000);
+        }
+
+        function updateSchedule() {
+            const s1 = getStep1DateObj();
+            const s2 = getStep2DateObj(s1);
+
+            document.getElementById('docStep1DateTime').textContent = formatThaiDateTime(s1);
+            document.getElementById('docStep2DateTime').textContent = formatThaiDateTime(s2);
+
+            const badge = document.getElementById('docStep2Badge');
+            if (currentInterval === 'custom') {
+                if (s1 && s2) {
+                    const hrs = Math.round((s2 - s1) / 3600000);
+                    badge.textContent = hrs > 0 ? `หลังชุดแรก ~${hrs} ชม.` : 'ตามแพทย์สั่ง';
+                } else {
+                    badge.textContent = 'ตามแพทย์สั่ง';
+                }
+            } else {
+                badge.textContent = `หลังชุดแรก ${currentInterval} ชม.`;
+            }
+
+            // Painkiller window (60 to 30 mins before Step 2)
+            let pkStr = '-';
+            if (s2 && !isNaN(s2.getTime())) {
+                const pkStart = new Date(s2.getTime() - 60 * 60 * 1000);
+                const pkEnd = new Date(s2.getTime() - 30 * 60 * 1000);
+                pkStr = `${formatTimeOnly(pkStart)} – ${formatTimeOnly(pkEnd)}`;
+            }
+            document.getElementById('docPainkillerTime').textContent = pkStr;
+            document.getElementById('sidePainkillerTime').textContent = pkStr;
+            document.getElementById('sideStep2Time').textContent = s2 ? formatThaiDateTime(s2) : '-';
+
+            // Auto-calculate +7 Days and +14 Days from Step 2
+            if (s2 && !isNaN(s2.getTime())) {
+                cachedDay7Date = new Date(s2.getTime() + 7 * 24 * 3600 * 1000);
+                cachedDay14Date = new Date(s2.getTime() + 14 * 24 * 3600 * 1000);
+
+                const d7Str = formatThaiDateOnly(cachedDay7Date);
+                const d14Str = formatThaiDateOnly(cachedDay14Date);
+
+                document.getElementById('docDay7Date').textContent = d7Str;
+                document.getElementById('docDay14Date').textContent = d14Str;
+                document.getElementById('sideDay7Date').textContent = d7Str;
+                document.getElementById('sideDay14Date').textContent = d14Str;
+            } else {
+                cachedDay7Date = null;
+                cachedDay14Date = null;
+                document.getElementById('docDay7Date').textContent = '-';
+                document.getElementById('docDay14Date').textContent = '-';
+                document.getElementById('sideDay7Date').textContent = '-';
+                document.getElementById('sideDay14Date').textContent = '-';
+            }
+
+            syncFollowUpDisplay();
+        }
+
+        function syncFollowUpDisplay() {
+            const show7 = document.getElementById('chkFollowDay7').checked;
+            const show14 = document.getElementById('chkFollowDay14').checked;
+            const t7 = document.getElementById('inputDay7Time').value;
+            const t14 = document.getElementById('inputDay14Time').value;
+
+            const parts = [];
+            if (show7 && cachedDay7Date) {
+                const timeStr = t7 ? ` เวลา ${t7} น.` : '';
+                parts.push(`• ครบ 7 วัน: ${formatThaiDateOnly(cachedDay7Date)}${timeStr}`);
+            }
+            if (show14 && cachedDay14Date) {
+                const timeStr = t14 ? ` เวลา ${t14} น.` : '';
+                parts.push(`• ครบ 14 วัน: ${formatThaiDateOnly(cachedDay14Date)}${timeStr}`);
+            }
+
+            const el = document.getElementById('docFollowUpSummary');
+            if (parts.length === 0) {
+                el.innerHTML = '<span class="text-slate-400 font-normal">..................................................................................</span>';
+            } else {
+                el.innerHTML = parts.map(p => `<div>${escapeHtml(p)}</div>`).join('');
+            }
+        }
+
+        // ==========================================
+        // LINE OA Exclusive Checkbox Logic
+        // ==========================================
+        function selectLineOA(clickedCheckbox) {
+            const chk1 = document.getElementById('chkLine1');
+            const chk2 = document.getElementById('chkLine2');
+
+            // Ensure mutually exclusive and at least one stays checked
+            if (clickedCheckbox === chk1) {
+                chk1.checked = true;
+                chk2.checked = false;
+            } else {
+                chk2.checked = true;
+                chk1.checked = false;
+            }
+            syncLineOADisplay();
+        }
+
+        function getSelectedLineOA() {
+            return document.getElementById('chkLine2').checked ? '@166oouft' : '@591ufnto';
+        }
+
+        function syncLineOADisplay() {
+            const isLine1 = document.getElementById('chkLine1').checked;
+            const opt1 = document.getElementById('docLineOpt1');
+            const opt2 = document.getElementById('docLineOpt2');
+
+            setLineOptStyle(opt1, isLine1);
+            setLineOptStyle(opt2, !isLine1);
+        }
+
+        function setLineOptStyle(el, active) {
+            const box = el.querySelector('.line-box');
+            if (active) {
+                el.className = 'inline-flex items-center gap-1.5 font-bold text-[#0f5c4d]';
+                box.className = 'line-box inline-flex items-center justify-center w-3.5 h-3.5 border border-[#0f5c4d] bg-[#0f5c4d] text-white rounded-[2px] text-[7.5pt] leading-none';
+            } else {
+                el.className = 'inline-flex items-center gap-1.5 text-slate-400';
+                box.className = 'line-box inline-flex items-center justify-center w-3.5 h-3.5 border border-slate-400 bg-white text-transparent rounded-[2px] text-[7.5pt] leading-none';
+            }
+        }
+
+        // ==========================================
+        // Route Highlighting
+        // ==========================================
+        function updateRoute() {
+            const selected = document.querySelector('input[name="routeMethod"]:checked')?.value || 'sublingual';
+            const map = {
+                sublingual: 'docRouteSublingual',
+                buccal: 'docRouteBuccal',
+                vaginal: 'docRouteVaginal'
+            };
+
+            Object.entries(map).forEach(([key, id]) => {
+                const el = document.getElementById(id);
+                const box = el.querySelector('.r-check');
+                if (key === selected) {
+                    el.classList.add('bg-[#e8e0f2]', 'text-slate-900', 'ring-1', 'ring-[#5b3a82]/40');
+                    el.classList.remove('text-slate-500');
+                    box.textContent = '✓';
+                    box.classList.add('bg-[#5b3a82]', 'text-white', 'border-[#5b3a82]');
+                } else {
+                    el.classList.remove('bg-[#e8e0f2]', 'text-slate-900', 'ring-1', 'ring-[#5b3a82]/40');
+                    el.classList.add('text-slate-500');
+                    box.textContent = '';
+                    box.classList.remove('bg-[#5b3a82]', 'text-white', 'border-[#5b3a82]');
+                }
+            });
+        }
+
+        // ==========================================
+        // Blister Pack Image Controls
+        // ==========================================
+        function toggleBlisterVisibility() {
+            const show = document.getElementById('toggleBlisterImage').checked;
+            const imgCol = document.getElementById('sec1ImageCol');
+            const stepsCol = document.getElementById('sec1StepsCol');
+
+            if (show) {
+                imgCol.classList.remove('hidden');
+                stepsCol.classList.remove('col-span-12');
+                stepsCol.classList.add('col-span-8');
+            } else {
+                imgCol.classList.add('hidden');
+                stepsCol.classList.remove('col-span-8');
+                stepsCol.classList.add('col-span-12');
+            }
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('blisterUploadedImg');
+                document.getElementById('blisterSvgMedabon').classList.add('hidden');
+                document.getElementById('blisterSvgMisomife').classList.add('hidden');
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                hasCustomUploadedImage = true;
+                document.getElementById('toggleBlisterImage').checked = true;
+                toggleBlisterVisibility();
+                showToast('อัปโหลดรูปภาพแผงยาเรียบร้อยแล้ว');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetToSvgBlister() {
+            const img = document.getElementById('blisterUploadedImg');
+            img.src = '';
+            hasCustomUploadedImage = false;
+            document.getElementById('inputBlisterUpload').value = '';
+            renderActiveSvg();
+            document.getElementById('toggleBlisterImage').checked = true;
+            toggleBlisterVisibility();
+            showToast('กลับมาใช้แผนผังแผงยา SVG แล้ว');
+        }
+
+        // ==========================================
+        // Clinic Info & Text Content Sync
+        // ==========================================
+        function syncClinicInfo() {
+            const clinic = document.getElementById('inputClinicName').value.trim();
+            const doctor = document.getElementById('inputDoctorName').value.trim();
+            const phone = document.getElementById('inputClinicPhone').value.trim();
+
+            document.getElementById('docClinicName').textContent = clinic || ' ';
+            document.getElementById('docClinicPhone').textContent = phone || ' ';
+
+            const docRow = document.getElementById('docDoctorRow');
+            const lineCol = document.getElementById('docLineCol');
+            if (doctor) {
+                document.getElementById('docDoctorName').textContent = doctor;
+                docRow.classList.remove('hidden');
+                lineCol.classList.remove('col-span-2');
+            } else {
+                docRow.classList.add('hidden');
+                lineCol.classList.add('col-span-2');
+            }
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function renderBullets(containerId, text) {
+            const el = document.getElementById(containerId);
+            const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+            el.innerHTML = lines.map(line => {
+                const idx = line.indexOf(':');
+                if (idx > 0 && idx < 40) {
+                    return `<li><strong>${escapeHtml(line.slice(0, idx + 1))}</strong>${escapeHtml(line.slice(idx + 1))}</li>`;
+                }
+                return `<li>${escapeHtml(line)}</li>`;
+            }).join('');
+        }
+
+        function syncTextContent() {
+            document.getElementById('docPainkillerNote').textContent = document.getElementById('editPainkillerNote').value;
+            renderBullets('docNormalSymptoms', document.getElementById('editNormalSymptoms').value);
+            renderBullets('docRedFlags', document.getElementById('editRedFlags').value);
+            document.getElementById('docDay7Note').textContent = document.getElementById('editDay7Note').value;
+            document.getElementById('docDay14Note').textContent = document.getElementById('editDay14Note').value;
+            renderBullets('docSelfCare', document.getElementById('editSelfCare').value);
+        }
+
+        // ==========================================
+        // Direct Edit Mode on A4 Paper
+        // ==========================================
+        function toggleDirectEditMode() {
+            const active = document.getElementById('toggleDirectEdit').checked;
+            const sheet = document.getElementById('a4Sheet');
+            const nodes = sheet.querySelectorAll('[contenteditable]');
+            nodes.forEach(n => n.setAttribute('contenteditable', active ? 'true' : 'false'));
+
+            if (active) {
+                sheet.classList.add('edit-mode-active');
+                showToast('เปิดโหมดแก้ไขบนกระดาษแล้ว คลิกพิมพ์แก้ได้ทันที');
+            } else {
+                sheet.classList.remove('edit-mode-active');
+                showToast('ปิดโหมดแก้ไขบนกระดาษแล้ว');
+            }
+        }
+
+        // ==========================================
+        // LocalStorage Save / Load / Reset
+        // ==========================================
+        function saveSettings() {
+            try {
+                const data = {
+                    brand: currentBrand,
+                    painkillerNote: document.getElementById('editPainkillerNote').value,
+                    normalSymptoms: document.getElementById('editNormalSymptoms').value,
+                    redFlags: document.getElementById('editRedFlags').value,
+                    day7Note: document.getElementById('editDay7Note').value,
+                    day14Note: document.getElementById('editDay14Note').value,
+                    selfCare: document.getElementById('editSelfCare').value,
+                    clinicName: document.getElementById('inputClinicName').value,
+                    doctorName: document.getElementById('inputDoctorName').value,
+                    clinicPhone: document.getElementById('inputClinicPhone').value,
+                    selectedLineOA: getSelectedLineOA(),
+                    showDay7: document.getElementById('chkFollowDay7').checked,
+                    showDay14: document.getElementById('chkFollowDay14').checked,
+                    day7Time: document.getElementById('inputDay7Time').value,
+                    day14Time: document.getElementById('inputDay14Time').value
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                showToast('บันทึกค่าเริ่มต้นลงเครื่องเรียบร้อยแล้ว');
+            } catch (e) {
+                showToast('ไม่สามารถบันทึกข้อมูลได้');
+            }
+        }
+
+        function loadSettings() {
+            let data = { ...DEFAULTS };
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) data = { ...DEFAULTS, ...JSON.parse(raw) };
+            } catch (e) {}
+
+            currentBrand = data.brand || 'medabon';
+            document.getElementById('editPainkillerNote').value = data.painkillerNote;
+            document.getElementById('editNormalSymptoms').value = data.normalSymptoms;
+            document.getElementById('editRedFlags').value = data.redFlags;
+            document.getElementById('editDay7Note').value = data.day7Note;
+            document.getElementById('editDay14Note').value = data.day14Note;
+            document.getElementById('editSelfCare').value = data.selfCare;
+            document.getElementById('inputClinicName').value = data.clinicName;
+            document.getElementById('inputDoctorName').value = data.doctorName;
+            document.getElementById('inputClinicPhone').value = data.clinicPhone;
+
+            const isLine2 = data.selectedLineOA === '@166oouft';
+            document.getElementById('chkLine1').checked = !isLine2;
+            document.getElementById('chkLine2').checked = isLine2;
+
+            document.getElementById('chkFollowDay7').checked = data.showDay7 !== false;
+            document.getElementById('chkFollowDay14').checked = data.showDay14 !== false;
+            document.getElementById('inputDay7Time').value = data.day7Time || '';
+            document.getElementById('inputDay14Time').value = data.day14Time || '';
+        }
+
+        function openResetModal() {
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+
+        function confirmReset() {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            loadSettings();
+            resetToSvgBlister();
+            syncClinicInfo();
+            syncLineOADisplay();
+            syncTextContent();
+            syncFollowUpDisplay();
+            closeResetModal();
+            showToast('รีเซ็ตค่าเริ่มต้นเรียบร้อยแล้ว');
+        }
+
+        // ==========================================
+        // Copy Summary for LINE (Standard & Discreet)
+        // ==========================================
+        function copyLineSummary() {
+            const isDiscreet = document.getElementById('chkDiscreetMode').checked;
+            const s1 = document.getElementById('docStep1DateTime').textContent;
+            const s2 = document.getElementById('docStep2DateTime').textContent;
+            const pk = document.getElementById('docPainkillerTime').textContent;
+            const lineOA = getSelectedLineOA();
+
+            const show7 = document.getElementById('chkFollowDay7').checked;
+            const show14 = document.getElementById('chkFollowDay14').checked;
+            const t7 = document.getElementById('inputDay7Time').value;
+            const t14 = document.getElementById('inputDay14Time').value;
+            const d7Text = cachedDay7Date ? `${formatThaiDateOnly(cachedDay7Date)}${t7 ? ` เวลา ${t7} น.` : ''}` : '-';
+            const d14Text = cachedDay14Date ? `${formatThaiDateOnly(cachedDay14Date)}${t14 ? ` เวลา ${t14} น.` : ''}` : '-';
+
+            const routeVal = document.querySelector('input[name="routeMethod"]:checked')?.value || 'sublingual';
+            const routeText = {
+                sublingual: 'อมใต้ลิ้น 30 นาที แล้วกลืนเศษยาที่เหลือพร้อมน้ำ',
+                buccal: 'อมข้างกระพุ้งแก้ม ข้างละ 2 เม็ด นาน 30 นาที แล้วกลืนเศษยาที่เหลือพร้อมน้ำ',
+                vaginal: 'เหน็บช่องคลอดทั้ง 4 เม็ดให้ลึกที่สุด แล้วนอนพักอย่างน้อย 30 นาที'
+            }[routeVal];
+
+            const clinic = document.getElementById('inputClinicName').value.trim();
+            const phone = document.getElementById('inputClinicPhone').value.trim();
+
+            let msg = '';
+            if (isDiscreet) {
+                msg += `ตารางการใช้ยาและนัดติดตามอาการ\n`;
+                msg += `------------------------\n`;
+                msg += `• ชุดที่ 1 (1 เม็ด กลืนพร้อมน้ำ):\n  ${s1}\n\n`;
+                msg += `• ยาแก้ปวด (ล่วงหน้า 30-60 นาที):\n  เวลา ${pk}\n\n`;
+                msg += `• ชุดที่ 2 (4 เม็ดพร้อมกัน):\n  ${s2}\n  วิธีใช้: ${routeText}\n\n`;
+                if (show7 || show14) {
+                    msg += `วันเวลานัดตรวจติดตามอาการ:\n`;
+                    if (show7) msg += `• ครบ 7 วัน: ${d7Text}\n`;
+                    if (show14) msg += `• ครบ 14 วัน: ${d14Text}\n`;
+                }
+                msg += `\nหากมีอาการผิดปกติ (เลือดออกมาก ไข้สูง หรือปวดท้องรุนแรง) กรุณาติดต่อทันที`;
+            } else {
+                const brandLabel = currentBrand === 'misomife' ? 'MISOMIFE-FEM COMBO' : 'Medabon (เมดาบอน)';
+                msg += `สรุปตารางการใช้ยา ${brandLabel}\n`;
+                msg += `------------------------\n`;
+                msg += `1) ยาเม็ดใหญ่ 1 เม็ด (Mifepristone 200 มก.):\n   ${s1}\n\n`;
+                msg += `2) ยาแก้ปวด (Ibuprofen 400-800 มก. หากไม่แพ้ยา):\n   รับประทานเวลา ${pk}\n\n`;
+                msg += `3) ยาเม็ดเล็ก 4 เม็ดพร้อมกัน (Misoprostol 200 มคก.):\n   ${s2}\n   วิธีใช้: ${routeText}\n\n`;
+                if (show7 || show14) {
+                    msg += `วันเวลานัดตรวจติดตามผล (นับจากวันที่ใช้ยาชุดที่ 2):\n`;
+                    if (show7) msg += `• ครบ 7 วัน: ${d7Text}\n`;
+                    if (show14) msg += `• ครบ 14 วัน: ${d14Text}\n`;
+                }
+                msg += `\nสัญญาณอันตราย (ต้องพบแพทย์ทันที):\n`;
+                msg += `- เลือดออกชุ่มผ้าอนามัยใหญ่ ≥ 2 แผ่น/ชม. ติดต่อกัน 2 ชม. หรือหน้ามืด ใจสั่น\n`;
+                msg += `- ไข้สูง ≥ 38°C เกิน 24 ชม. หรือตกขาวกลิ่นเหม็น\n`;
+                msg += `- ปวดท้องรุนแรงไม่ทุเลา หรือไม่มีเลือดออกเลยใน 24-48 ชม.`;
+            }
+
+            const contactParts = [clinic, phone ? `โทร. ${phone}` : '', `LINE OA: ${lineOA}`].filter(Boolean);
+            msg += `\n\nติดต่อสอบถาม: ${contactParts.join(' | ')}`;
+
+            // Use execCommand('copy') for reliable iFrame support
+            const ta = document.createElement('textarea');
+            ta.value = msg;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(isDiscreet ? 'คัดลอกข้อความแบบ Discreet แล้ว' : 'คัดลอกข้อความสรุปสำหรับส่ง LINE แล้ว');
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกข้อความได้');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ==========================================
+        // Toast Helper
+        // ==========================================
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2600);
+        }
+    </script>
+
+</body></html>
